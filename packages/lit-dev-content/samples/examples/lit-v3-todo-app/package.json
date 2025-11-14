@@ -1,0 +1,28 @@
+{
+  "name": "lit-v3-todo-app",
+  "version": "1.0.0",
+  "description": "A comprehensive todo app built with Lit v3 using vanilla JavaScript",
+  "type": "module",
+  "main": "todo-app.js",
+  "scripts": {
+    "serve": "python3 -m http.server 8000 || python -m SimpleHTTPServer 8000"
+  },
+  "keywords": [
+    "lit",
+    "lit-element",
+    "web-components",
+    "todo-app",
+    "javascript",
+    "example"
+  ],
+  "author": "Lit Team",
+  "license": "BSD-3-Clause",
+  "dependencies": {
+    "lit": "^3.0.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lit/lit.dev.git"
+  }
+}

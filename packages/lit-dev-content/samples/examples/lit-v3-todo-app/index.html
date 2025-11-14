@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lit v3 Todo App Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    .demo-header {
+      text-align: center;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .demo-header h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .demo-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .demo-info {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-info h2 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .demo-info h3 {
+      color: #555;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .demo-info ul {
+      margin-left: 20px;
+      line-height: 1.8;
+      color: #666;
+    }
+
+    .demo-info code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      color: #d63384;
+    }
+
+    .event-log {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-log h3 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .event-log-list {
+      max-height: 200px;
+      overflow-y: auto;
+      background: #f9f9f9;
+      border-radius: 4px;
+      padding: 10px;
+    }
+
+    .event-item {
+      padding: 8px;
+      margin-bottom: 4px;
+      background: white;
+      border-left: 3px solid #4CAF50;
+      border-radius: 3px;
+      font-size: 14px;
+      color: #333;
+      font-family: 'Courier New', monospace;
+    }
+
+    .event-item .timestamp {
+      color: #999;
+      font-size: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+      opacity: 0.8;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-header">
+    <h1>Lit v3 Todo App</h1>
+    <p>A comprehensive JavaScript-based example</p>
+  </div>
+
+  <!-- The Todo App Component -->
+  <todo-app id="todoApp"></todo-app>
+
+  <!-- Event Log Section -->
+  <div class="event-log">
+    <h3>Event Log (Custom Events)</h3>
+    <div class="event-log-list" id="eventLog">
+      <div style="text-align: center; color: #999; padding: 20px;">
+        Events will appear here as you interact with the app
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Section -->
+  <div class="demo-info">
+    <h2>About This Demo</h2>
+    <p>
+      This todo app demonstrates Lit v3 best practices using vanilla JavaScript
+      (no TypeScript or decorators).
+    </p>
+
+    <h3>Features Demonstrated</h3>
+    <ul>
+      <li><code>LitElement</code> - Base class for creating web components</li>
+      <li><code>static properties</code> - JavaScript property declarations</li>
+      <li><code>state: true</code> - Internal reactive state</li>
+      <li><code>html</code> - Template literals for rendering</li>
+      <li><code>css</code> - Component styling with Shadow DOM</li>
+      <li><code>@event</code> - Declarative event listeners</li>
+      <li><code>.map()</code> - Rendering lists efficiently</li>
+      <li>Immutable data patterns - Using spread operator for updates</li>
+      <li>Custom events - Dispatching component events</li>
+      <li>Conditional rendering - Using ternary operators</li>
+    </ul>
+
+    <h3>Lit v3 Patterns Used</h3>
+    <ul>
+      <li>✓ Immutable data updates with spread operator</li>
+      <li>✓ Internal state with <code>state: true</code></li>
+      <li>✓ Declarative event binding with <code>@event</code></li>
+      <li>✓ Custom events with <code>bubbles</code> and <code>composed</code></li>
+      <li>✓ Shadow DOM styling with <code>:host</code> selector</li>
+      <li>✓ Accessible UI with ARIA labels</li>
+    </ul>
+
+    <h3>Try It Out!</h3>
+    <ul>
+      <li>Add new todos by typing and clicking "Add" or pressing Enter</li>
+      <li>Click on todo text or checkbox to mark complete/incomplete</li>
+      <li>Filter todos by All, Active, or Completed</li>
+      <li>Delete individual todos with the Delete button</li>
+      <li>Clear all completed todos at once</li>
+      <li>Watch the event log below to see custom events being dispatched</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>
+      Built with <a href="https://lit.dev" target="_blank">Lit v3</a> |
+      <a href="https://github.com/lit/lit" target="_blank">GitHub</a>
+    </p>
+  </div>
+
+  <!-- Import Lit from CDN -->
+  <script type="module">
+    // Import Lit from CDN for easy demo
+    import 'https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js';
+  </script>
+
+  <!-- Import our todo app component -->
+  <script type="module" src="./todo-app.js"></script>
+
+  <!-- Event logging script -->
+  <script type="module">
+    const todoApp = document.getElementById('todoApp');
+    const eventLog = document.getElementById('eventLog');
+    const events = [];
+
+    function logEvent(eventName, detail) {
+      const timestamp = new Date().toLocaleTimeString();
+      events.unshift({ eventName, detail, timestamp });
+
+      // Keep only last 10 events
+      if (events.length > 10) {
+        events.pop();
+      }
+
+      renderEventLog();
+    }
+
+    function renderEventLog() {
+      if (events.length === 0) {
+        eventLog.innerHTML = `
+          <div style="text-align: center; color: #999; padding: 20px;">
+            Events will appear here as you interact with the app
+          </div>
+        `;
+        return;
+      }
+
+      eventLog.innerHTML = events.map(event => {
+        const detailStr = JSON.stringify(event.detail);
+        return `
+          <div class="event-item">
+            <strong>${event.eventName}</strong>
+            <div style="color: #666; margin-top: 4px;">${detailStr}</div>
+            <div class="timestamp">${event.timestamp}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Listen to all custom events
+    todoApp.addEventListener('todo-added', (e) => {
+      logEvent('todo-added', e.detail);
+    });
+
+    todoApp.addEventListener('todo-toggled', (e) => {
+      logEvent('todo-toggled', e.detail);
+    });
+
+    todoApp.addEventListener('todo-deleted', (e) => {
+      logEvent('todo-deleted', e.detail);
+    });
+
+    todoApp.addEventListener('filter-changed', (e) => {
+      logEvent('filter-changed', e.detail);
+    });
+
+    todoApp.addEventListener('completed-cleared', (e) => {
+      logEvent('completed-cleared', e.detail);
+    });
+  </script>
+</body>
+</html>
